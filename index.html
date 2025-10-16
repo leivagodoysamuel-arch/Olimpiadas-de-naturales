@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olimpiadas de Ciencias Naturales</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff; color: #333; }
+
+    /* Barra superior */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(0, 128, 0, 0.9); color: white;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 40px; z-index: 1000;
+    }
+    header h1 { font-size: 1.8rem; letter-spacing: 1px; }
+    header img { height: 50px; }
+
+    /* Video de fondo */
+    #bg-video {
+      position: fixed; top: 0; left: 0;
+      min-width: 100%; min-height: 100%;
+      object-fit: cover; z-index: -1;
+    }
+
+    /* Hero principal */
+    .hero {
+      height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      color: white; background: rgba(0,0,0,0.4); padding: 0 10%;
+    }
+    .hero h2 { font-size: 3rem; font-weight: bold; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+    .hero p { font-size: 1.3rem; margin-bottom: 30px; text-shadow: 1px 1px 5px rgba(0,0,0,0.8); }
+
+    /* Botón Inscribirse */
+    .btn-inscribete {
+      background: #00aa44;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-inscribete:hover {
+      background: #007a33;
+      transform: scale(1.05);
+    }
+
+    /* Sección presentación */
+    .about {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 80px 10%; gap: 50px; background: white;
+    }
+    .about img {
+      width: 45%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .about-text { width: 55%; }
+    .about-text h3 { font-size: 2rem; margin-bottom: 15px; color: #006622; }
+    .about-text p { font-size: 1.2rem; line-height: 1.6; color: #444; }
+
+    /* Intro convocatoria */
+    .intro {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 80px 10%; gap: 50px; background: #f7f7f7;
+    }
+    .intro img {
+      width: 40%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .intro-text { width: 60%; }
+    .intro-text h3 { font-size: 2rem; margin-bottom: 15px; color: #006622; }
+    .intro-text p { font-size: 1.2rem; line-height: 1.6; color: #444; }
+
+    /* Temas */
+    .temas {
+      padding: 80px 10%; background: #fff; text-align: center;
+    }
+    .temas h3 { font-size: 2rem; margin-bottom: 30px; color: #006622; }
+    .temas ul {
+      list-style: none; max-width: 700px; margin: 0 auto 60px auto;
+      font-size: 1.2rem; line-height: 2; text-align: left;
+    }
+
+    /* Sección Cómo funciona */
+    .funciona {
+      max-width: 900px;
+      margin: 0 auto 60px auto;
+      text-align: left;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+    }
+    .funciona h4 {
+      font-size: 1.6rem;
+      color: #006622;
+      margin-bottom: 10px;
+    }
+
+    /* Sección Indicaciones importantes */
+    .indicaciones {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #e6f9e6;
+      border-left: 6px solid #00aa44;
+      padding: 25px 30px;
+      border-radius: 10px;
+      text-align: left;
+      color: #333;
+      line-height: 1.8;
+    }
+    .indicaciones h4 {
+      font-size: 1.6rem;
+      color: #007a33;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    /* Logos universidades */
+    .logos {
+      display: flex; justify-content: center; align-items: center;
+      gap: 60px; padding: 80px 10%; background: #f7f7f7;
+    }
+    .logo-card {
+      width: 350px; height: 350px; background: white; border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: flex;
+      justify-content: center; align-items: center; padding: 20px;
+      transition: transform 0.3s;
+    }
+    .logo-card:hover { transform: scale(1.05); }
+    .logo-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Simulacros */
+    .simulacros {
+      padding: 80px 10%; background: #f7f7f7; text-align: center;
+    }
+
+    /* 🎯 Título animado simulacros */
+    .simulacros h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00aa44;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+      animation: brillar 2s infinite alternate;
+    }
+
+    @keyframes brillar {
+      from { text-shadow: 0 0 10px #00ff66; }
+      to { text-shadow: 0 0 20px #00cc44; }
+    }
+
+    .simulacros p { margin-bottom: 25px; font-size: 1.1rem; }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+    }
+    .links a {
+      background: #00aa44; color: white; padding: 12px 25px;
+      border-radius: 25px; text-decoration: none; font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .links a:hover { background: #007a33; transform: scale(1.05); }
+
+    /* Footer */
+    footer {
+      background: #008000; color: white; text-align: center;
+      padding: 20px; font-size: 0.9rem; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video de fondo -->
+  <video autoplay muted loop id="bg-video">
+    <source src="bosque.mp4" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+
+  <!-- Barra superior -->
+  <header>
+    <h1>Olimpiadas de Ciencias Naturales</h1>
+    <img src="escudo.jpg" alt="Logo Colegio">
+  </header>
+
+  <!-- Hero principal -->
+  <section class="hero">
+    <h2>Explora la Ciencia, Vive la Experiencia</h2>
+    <p>Una competencia para estudiantes apasionados por las ciencias naturales</p>
+    <a href="http://oc.uan.edu.co/component/k2/itemlist/category/13-inscripciones" target="_blank" class="btn-inscribete">
+      Inscríbete ahora
+    </a>
+  </section>
+
+  <!-- Sección presentación -->
+  <section class="about">
+    <div class="about-text">
+      <h3>¿Qué son las Olimpiadas?</h3>
+      <p>
+        Las Olimpiadas de Ciencias Naturales son un espacio para fomentar el pensamiento crítico,
+        la curiosidad científica y la pasión por descubrir. Aquí estudiantes de diferentes instituciones
+        compiten, aprenden y fortalecen sus conocimientos en biología, química, física y más.
+      </p>
+    </div>
+    <img src="download.jpg" alt="Ciencia Naturaleza">
+  </section>
+
+  <!-- Intro convocatoria -->
+  <section class="intro">
+    <img src="intro.jpg" alt="Convocatoria UAN">
+    <div class="intro-text">
+      <h3>Convocatoria UAN</h3>
+      <p>
+        Cada año, la Universidad Antonio Nariño abre sus puertas a estudiantes de los grados 9, 10 y 11,
+        jóvenes valientes que aceptan el reto de medir sus conocimientos en ciencias naturales.
+        Una experiencia enriquecedora que fomenta la curiosidad y la preparación académica para el futuro.
+      </p>
+    </div>
+  </section>
+
+  <!-- Temas a evaluar -->
+  <section class="temas">
+    <h3>Temas a Evaluar</h3>
+    <ul>
+      <li>🌿 Ciclo del nitrógeno y asociaciones simbióticas (micorrizas, cianobacterias)</li>
+      <li>🧬 Genética mendeliana y leyes de la herencia</li>
+      <li>🦣 Evolución biológica y características de los mamíferos</li>
+      <li>⚡ Sistema nervioso y actos reflejos</li>
+      <li>🌱 Estructura y función celular vegetal (pared celular, celulosa)</li>
+      <li>🐝 Relaciones ecológicas y coevolución (abejas y orquídeas)</li>
+      <li>🌍 Filogenia y clasificación biológica</li>
+      <li>🧠 Organización celular y especialización en animales multicelulares</li>
+      <li>💧 Absorción de agua en plantas y mecanismos adaptativos</li>
+      <li>🧫 Transcripción genética y síntesis de proteínas</li>
+      <li>☀️ Fotosíntesis C3 y C4</li>
+      <li>🍄 Relaciones ecológicas: amensalismo, mutualismo, parasitismo</li>
+      <li>🍞 Biomoléculas estructurales y energéticas (glucógeno, celulosa, almidón)</li>
+      <li>🔗 Cadenas tróficas y flujo de energía</li>
+      <li>🐁 Selección natural, adaptación y especiación</li>
+      <li>🌡️ Cambio climático y ciclo del carbono</li>
+      <li>🌸 Evolución de las plantas: gimnospermas y angiospermas</li>
+    </ul>
+
+    <div class="funciona">
+      <h4>¿Cómo funciona?</h4>
+      <p>
+        Las Olimpiadas de Biología son evaluaciones académicas organizadas por entidades externas, en este caso por la Universidad Antonio Nariño (UAN), con el propósito de medir los conocimientos previos y la capacidad investigativa de los estudiantes en el área de biología. Estas pruebas buscan fomentar el interés por las ciencias naturales, promover el estudio de la biología y descubrir jóvenes con talento y vocación científica. Generalmente, los alumnos son llevados a la cancha para la aplicación de la prueba, aunque en casos especiales pueden realizarse dentro de las aulas de clase. La evaluación tiene una duración de dos horas, tiempo durante el cual los participantes deben responder 20 preguntas de selección múltiple sobre distintos temas biológicos.
+      </p>
+    </div>
+
+    <div class="indicaciones">
+      <h4>⚠️ Indicaciones importantes</h4>
+      <p>
+        Durante la prueba, se deben seguir ciertas indicaciones importantes: cada pregunta tiene cinco opciones (A, B, C, D y E), de las cuales solo una es correcta. El puntaje se calcula con la fórmula <b>20 + 4C − I</b>, donde C representa las respuestas correctas e I las incorrectas, por lo que se recomienda no adivinar. Está permitido el uso de calculadoras, hojas en blanco y elementos de escritura, pero no se pueden usar apuntes, libros ni recibir ayuda externa. Además, se debe llenar cuidadosamente la hoja de respuestas con <b>lápiz negro No. 2</b>, ya que cualquier error podría afectar la lectura y el registro de los resultados por parte del comité organizador.
+      </p>
+    </div>
+  </section>
+
+  <!-- Logos universidades -->
+  <section class="logos">
+    <div class="logo-card">
+      <a href="http://oc.uan.edu.co/olimpiada-colombiana-de-biologia" target="_blank">
+        <img src="uis.png" alt="Universidad Industrial de Santander">
+      </a>
+    </div>
+  </section>
+
+  <!-- Simulacros -->
+  <section class="simulacros">
+    <h3>✨ Simulacros en Línea ✨</h3>
+    <p>Practica con estas pruebas de entrenamiento:</p>
+    <div class="links">
+      <a href="https://forms.office.com/r/CxYdiMSwqd" target="_blank">Simulacro 1</a>
+      <a href="https://forms.office.com/r/h192qC1KBH" target="_blank">Simulacro 2</a>
+      <a href="https://forms.office.com/r/zHrhAqZjWs" target="_blank">Simulacro 3</a>
+      <a href="https://forms.office.com/r/xMwZWpiMhr" target="_blank">Simulacro 4</a>
+      <a href="cuadernillo.pdf" target="_blank">📘 Cuadernillo</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Olimpiadas de Ciencias Naturales - Todos los derechos reservados
+  </footer>
+</body>
+</html>
